@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #121212; color: white; margin: 0; padding: 0; display: flex; }
+    .content { margin-left: 220px; padding: 20px; width: 100%; }
+    .card { background-color: #1e1e1e; border-radius: 12px; padding: 20px; margin-bottom: 20px; color: aliceblue; }
+    .form-control { background-color: #2a2a2a; color: white; border: none; }
+  </style>
+</head>
+<body>
+  {% include "sidebar.html" %}
+
+  <div class="content">
+    <div class="container py-4">
+      <h2>⚙️ Settings</h2>
+      <div class="card">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Default Stock Ticker</label>
+            <input type="text" class="form-control" placeholder="e.g. AAPL">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Default Time Interval</label>
+            <select class="form-select">
+              <option>1d</option>
+              <option>1wk</option>
+              <option>1mo</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-custom">Save Settings</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

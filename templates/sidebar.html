@@ -1,0 +1,125 @@
+<!-- templates/sidebar.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar</title>
+
+    <!-- Lucide icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide/dist/lucide.min.js"></script>
+    <!-- Font Awesome (for chart icon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Phosphor icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.1/dist/phosphor.css">
+
+    
+</head>
+<body>
+    <!-- templates/sidebar.html -->
+<!-- Sidebar + Toggle Button -->
+<button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- templates/sidebar.html -->
+<div class="sidebar" id="sidebar">
+    <a href="/" class="{% if active_page == 'dashboard' %}active{% endif %}">
+        <i data-lucide="layout-dashboard"></i> Dashboard
+    </a>
+</div>
+
+
+<style>
+/* Sidebar Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background-color: #1e1e1e;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 60px; /* space for toggle button */
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    z-index: 999;
+}
+
+.sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 20px;
+    display: block;
+    font-weight: 500;
+}
+
+.sidebar a:hover {
+    background-color: #333;
+    border-left: 4px solid #00ff88;
+}
+
+.sidebar .active {
+    background-color: #333;
+    border-left: 4px solid #00ff88;
+}
+
+.sidebar.collapsed {
+    transform: translateX(-220px);
+}
+
+.sidebar i {
+    font-size: 18px;
+    width: 20px;
+    display: inline-block;
+    text-align: center;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* Toggle Button */
+.toggle-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* Responsive for smaller screens */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-220px);
+    }
+    .sidebar.active {
+        transform: translateX(0);
+    }
+}
+</style>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/phosphor-icons"></script>
+<script>
+    lucide.createIcons();
+
+    function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        sidebar.classList.toggle("collapsed");
+
+        const content = document.getElementById("content");
+        if (content) {
+            content.classList.toggle("expanded");
+        }
+    }
+</script>
+
+</body>
+</html>
