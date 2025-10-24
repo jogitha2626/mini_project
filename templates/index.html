@@ -131,6 +131,9 @@
     <a href="/" class="active">
       <i data-lucide="layout-dashboard"></i> Dashboard
     </a>
+    <a href="/logout" style="margin-top: auto; border-top: 1px solid #444;">
+      <i class="fas fa-sign-out-alt"></i> Logout ({{ username }})
+    </a>
   </div>
 
 
@@ -144,7 +147,8 @@
         <form method="POST" class="row g-3">
           <div class="col-md-4">
             <input type="text" name="ticker" class="form-control ticker-input" 
-                   placeholder="Enter Ticker (AAPL, RELIANCE.NS)" required>
+                   placeholder="Enter Ticker (AAPL, RELIANCE.NS)" 
+                   value="{{ ticker or '' }}" required>
             <style>
               .ticker-input::placeholder {
                 color: white;
@@ -154,34 +158,34 @@
           </div>
           <div class="col-md-3">
             <select name="period" class="form-select">
-              <option value="1d" {% if period=="1d" %}selected{% endif %}>1 Day</option>
-              <option value="5d" {% if period=="5d" %}selected{% endif %}>5 Days</option>
-              <option value="1mo" {% if period=="1mo" %}selected{% endif %}>1 Month</option>
-              <option value="3mo" {% if period=="3mo" %}selected{% endif %}>3 Months</option>
-              <option value="6mo" {% if period=="6mo" %}selected{% endif %}>6 Months</option>
-              <option value="1y" {% if period=="1y" %}selected{% endif %}>1 Year</option>
-              <option value="2y" {% if period=="2y" %}selected{% endif %}>2 Years</option>
-              <option value="5y" {% if period=="5y" %}selected{% endif %}>5 Years</option>
-              <option value="10y" {% if period=="10y" %}selected{% endif %}>10 Years</option>
-              <option value="ytd" {% if period=="ytd" %}selected{% endif %}>Year to Date</option>
-              <option value="max" {% if period=="max" %}selected{% endif %}>Max</option>
+              <option value="1d" {% if (period or "1y")=="1d" %}selected{% endif %}>1 Day</option>
+              <option value="5d" {% if (period or "1y")=="5d" %}selected{% endif %}>5 Days</option>
+              <option value="1mo" {% if (period or "1y")=="1mo" %}selected{% endif %}>1 Month</option>
+              <option value="3mo" {% if (period or "1y")=="3mo" %}selected{% endif %}>3 Months</option>
+              <option value="6mo" {% if (period or "1y")=="6mo" %}selected{% endif %}>6 Months</option>
+              <option value="1y" {% if (period or "1y")=="1y" %}selected{% endif %}>1 Year</option>
+              <option value="2y" {% if (period or "1y")=="2y" %}selected{% endif %}>2 Years</option>
+              <option value="5y" {% if (period or "1y")=="5y" %}selected{% endif %}>5 Years</option>
+              <option value="10y" {% if (period or "1y")=="10y" %}selected{% endif %}>10 Years</option>
+              <option value="ytd" {% if (period or "1y")=="ytd" %}selected{% endif %}>Year to Date</option>
+              <option value="max" {% if (period or "1y")=="max" %}selected{% endif %}>Max</option>
             </select>
           </div>
           <div class="col-md-3">
             <select name="interval" class="form-select">
-              <option value="1m" {% if interval=="1m" %}selected{% endif %}>1 Min</option>
-              <option value="2m" {% if interval=="2m" %}selected{% endif %}>2 Min</option>
-              <option value="5m" {% if interval=="5m" %}selected{% endif %}>5 Min</option>
-              <option value="15m" {% if interval=="15m" %}selected{% endif %}>15 Min</option>
-              <option value="30m" {% if interval=="30m" %}selected{% endif %}>30 Min</option>
-              <option value="60m" {% if interval=="60m" %}selected{% endif %}>60 Min</option>
-              <option value="90m" {% if interval=="90m" %}selected{% endif %}>90 Min</option>
-              <option value="1h" {% if interval=="1h" %}selected{% endif %}>1 Hour</option>
-              <option value="1d" {% if interval=="1d" %}selected{% endif %}>1 Day</option>
-              <option value="5d" {% if interval=="5d" %}selected{% endif %}>5 Days</option>
-              <option value="1wk" {% if interval=="1wk" %}selected{% endif %}>1 Week</option>
-              <option value="1mo" {% if interval=="1mo" %}selected{% endif %}>1 Month</option>
-              <option value="3mo" {% if interval=="3mo" %}selected{% endif %}>3 Months</option>
+              <option value="1m" {% if (interval or "1d")=="1m" %}selected{% endif %}>1 Min</option>
+              <option value="2m" {% if (interval or "1d")=="2m" %}selected{% endif %}>2 Min</option>
+              <option value="5m" {% if (interval or "1d")=="5m" %}selected{% endif %}>5 Min</option>
+              <option value="15m" {% if (interval or "1d")=="15m" %}selected{% endif %}>15 Min</option>
+              <option value="30m" {% if (interval or "1d")=="30m" %}selected{% endif %}>30 Min</option>
+              <option value="60m" {% if (interval or "1d")=="60m" %}selected{% endif %}>60 Min</option>
+              <option value="90m" {% if (interval or "1d")=="90m" %}selected{% endif %}>90 Min</option>
+              <option value="1h" {% if (interval or "1d")=="1h" %}selected{% endif %}>1 Hour</option>
+              <option value="1d" {% if (interval or "1d")=="1d" %}selected{% endif %}>1 Day</option>
+              <option value="5d" {% if (interval or "1d")=="5d" %}selected{% endif %}>5 Days</option>
+              <option value="1wk" {% if (interval or "1d")=="1wk" %}selected{% endif %}>1 Week</option>
+              <option value="1mo" {% if (interval or "1d")=="1mo" %}selected{% endif %}>1 Month</option>
+              <option value="3mo" {% if (interval or "1d")=="3mo" %}selected{% endif %}>3 Months</option>
             </select>
           </div>
           <div class="col-md-2 text-end">
@@ -211,10 +215,6 @@
           <div class="card p-3">
             <h5 style="color: aliceblue;">Chart</h5>
             {{ chart_html | safe }}
-            {% if chart_description %}
-            <hr>
-            <p class="mb-0" style="color: #cfd8dc;">{{ chart_description }}</p>
-            {% endif %}
           </div>
         </div>
       </div>
